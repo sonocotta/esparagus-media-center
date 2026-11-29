@@ -14,6 +14,10 @@ substitutions:
   i2s_dout_pin: GPIO22
 
   # TAS5825M
+  # Which TAS58xx EQ layout to compile in: ganged | biamp | presets.
+  # Override it from the config your ESPHome dashboard imported, not here.
+  tas58xx_eq: presets
+
   tas58xx_variant: TAS5825M
   tas58xx_enable_pin: GPIO33
   # tas58xx_dac_mode: PBTL
@@ -109,12 +113,11 @@ packages:
     url: https://github.com/sonocotta/esparagus-media-center
     ref: main
     files:
-      # Option A: TAS58xx configured with ganged 15-band EQ
-      # - firmware/esphome/packages/dac-tas58xx.yaml
-      # Option B: TAS58xx configured with individual 15-band EQ per channel
-      # - firmware/esphome/packages/dac-tas58xx-biamp.yaml
-      # Option C: TAS58xx configured with bi-amp mode, with filters applied to both channels (HF or LF)
-      - firmware/esphome/packages/dac-tas58xx-presets.yaml
+      # TAS58xx EQ layout, chosen by `tas58xx_eq` in the substitutions above:
+      #   ganged  -> dac-tas58xx.yaml          one 15-band EQ, both channels
+      #   biamp   -> dac-tas58xx-biamp.yaml    independent 15-band EQ per channel
+      #   presets -> dac-tas58xx-presets.yaml  bi-amp with HF/LF filter presets
+      - firmware/esphome/packages/dac-tas58xx${ '' if tas58xx_eq == 'ganged' else '-' + tas58xx_eq }.yaml
       - firmware/esphome/packages/dac-tas58xx-addon-address.yaml
       - firmware/esphome/packages/dac-tas58xx-addon-fan.yaml
       
