@@ -36,6 +36,7 @@ This directory contains ESPHome firmware configurations for all Esparagus Media 
   - [Configuration](#configuration)
     - [Customizing Device Name](#customizing-device-name)
     - [Customizing Pinout](#customizing-pinout)
+    - [Choosing the TAS58xx EQ Layout](#choosing-the-tas58xx-eq-layout)
     - [Advanced Configuration](#advanced-configuration)
   - [Secrets Management](#secrets-management)
     - [Setup Secrets File](#setup-secrets-file)
@@ -517,6 +518,46 @@ substitutions:
   # ... more pins
 ```
 
+### Choosing the TAS58xx EQ Layout
+
+TAS58xx boards ship three EQ layouts and select one with a substitution, so you
+can switch without editing the package list:
+
+```yaml
+substitutions:
+  tas58xx_eq: ganged   # ganged | biamp | presets
+```
+
+| value | package | what you get |
+|---|---|---|
+| `ganged` (default) | `dac-tas58xx.yaml` | one 15-band EQ applied to both channels |
+| `biamp` | `dac-tas58xx-biamp.yaml` | independent 15-band EQ per channel |
+| `presets` | `dac-tas58xx-presets.yaml` | 4th-order high/low filter presets for bi-amp setups |
+
+An unknown value fails the build rather than silently falling back.
+
+This matters most if you flashed a factory image and adopted the device in the
+ESPHome dashboard: the config you own is a thin wrapper that imports the board
+config as a package, so `substitutions:` is the only part you can change. Every
+other `tas58xx_*` knob overrides the same way. A subwoofer driving a single
+bridged driver, for example:
+
+```yaml
+substitutions:
+  tas58xx_eq: ganged
+  tas58xx_dac_mode: PBTL      # bridge both channels into one
+  tas58xx_mixer_mode: MONO
+  tas58xx_analog_gain: 0db
+  tas58xx_volume_max: 15dB
+  tas58xx_volume_min: -45dB
+```
+
+Note on PBTL: these three packages declare the right-channel entities
+unconditionally, which the `tas58xx` component's `dev` branch rejects in PBTL
+mode. With the default `tas58xx_branch: main` the combination above is fine; if
+you switch that substitution to `dev`, configure `audio_dac:` inline instead
+(see the Audio-Brick TAS5828 notes above).
+
 ### Advanced Configuration
 
 Most functionality is imported from packages. To customize:
@@ -567,6 +608,10 @@ The package system promotes code reusability across different hardware variants:
 - **`dac-tas58xx.yaml`**: TAS58xx with 15-band EQ in ganged mode (both channels share settings)
 - **`dac-tas58xx-biamp.yaml`**: TAS58xx with individual 15-band EQ per channel
 - **`dac-tas58xx-presets.yaml`**: TAS58xx with 4th-order high/low filter presets for bi-amp setups
+
+  These three are mutually exclusive and chosen by the `tas58xx_eq`
+  substitution (`ganged` / `biamp` / `presets`) rather than by editing the
+  package list - see [Choosing the TAS58xx EQ Layout](#choosing-the-tas58xx-eq-layout).
 - **`dac-tas58xx-dual-2.1.yaml`** / **`dac-tas58xx-dual-4.0.yaml`**: Two TAS58xx DACs on one I2S bus, at `0x4c` and `0x4d`
 - **`dac-pcm5122.yaml`** / **`dac-pcm5122-dsp.yaml`**: PCM5122 I2C DAC, with and without software DSP controls
 - **`dac-switch.yaml`**: DAC enable/disable switch
