@@ -1,14 +1,14 @@
 {
   "name": "audio-brick-sendspin",
-  "version": "2026.11.29-43a72721",
+  "version": "2026.11.29-79d999e4",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "md5": "adae4d2ee1355f995460c0f4e497acf0",
+        "md5": "79061e57c8aa50ff01b0dbcd9adbb4aa",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/audio-brick-sendspin/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/43a72721",
-        "summary": "Esparagus Audio Brick (ESP32) Sendspin firmware 2026.11.29-43a72721"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/79d999e4",
+        "summary": "Esparagus Audio Brick (ESP32) Sendspin firmware 2026.11.29-79d999e4"
       }
     }
   ],

@@ -1,6 +1,6 @@
 {
   "name": "audio-brick-sendspin-eth",
-  "version": "2026.11.29-43a72721",
+  "version": "2026.11.29-79d999e4",
   "home_assistant_domain": "esphome",
   "funding_url": "https://esphome.io/guides/supporters.html",
   "new_install_prompt_erase": true,

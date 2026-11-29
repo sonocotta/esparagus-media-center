@@ -1,14 +1,14 @@
 {
   "name": "audio-brick-s3-sendspin-oled",
-  "version": "2026.11.29-43a72721",
+  "version": "2026.11.29-79d999e4",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "8750d8c42bb3903faa8fb080baf6c157",
+        "md5": "e2de412258cd7e941c30536b3988fb58",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/audio-brick-s3-sendspin-oled/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/43a72721",
-        "summary": "Esparagus Audio Brick (ESP32-S3) Sendspin firmware (OLED screen) 2026.11.29-43a72721"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/79d999e4",
+        "summary": "Esparagus Audio Brick (ESP32-S3) Sendspin firmware (OLED screen) 2026.11.29-79d999e4"
       }
     }
   ],

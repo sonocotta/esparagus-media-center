@@ -1,14 +1,14 @@
 {
   "name": "louder-esparagus-plus-s3-sendspin-tft",
-  "version": "2026.11.29-43a72721",
+  "version": "2026.11.29-79d999e4",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "692380e867946c0817fe2968da2b9eb7",
+        "md5": "02596b452af9968bb4b88edbba767c6e",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/louder-esparagus-plus-s3-sendspin-tft/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/43a72721",
-        "summary": "Louder-Esparagus-Plus-S3 Sendspin firmware (TFT screen) 2026.11.29-43a72721"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/79d999e4",
+        "summary": "Louder-Esparagus-Plus-S3 Sendspin firmware (TFT screen) 2026.11.29-79d999e4"
       }
     }
   ],
