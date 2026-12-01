@@ -1,0 +1,44 @@
+# ============================================================
+# Monitoring - Charger Status (Optional)
+# ============================================================
+# The two status lines of the on-board LiPo charger:
+#
+#   PGOOD# -> lipo_power_pin    external supply present
+#   CHG#   -> lipo_charge_pin   a charge cycle is running
+#
+# Both are open-drain, active low, and on the Group-Alarm-Bot rev
+# 2505 they also drive the on-board status LEDs (so the entities
+# below should agree with what the LEDs show). `inverted: true`
+# turns them into the obvious "true means yes".
+#
+# Reading both is what separates the three states: charging,
+# charged-and-on-external-power, and running from the battery.
+#
+# Requires substitutions:
+#   - friendly_name
+#   - lipo_power_pin
+#   - lipo_charge_pin
+# ============================================================
+
+binary_sensor:
+  - platform: gpio
+    id: lipo_ext_power
+    name: "${friendly_name} External Power"
+    device_class: plug
+    entity_category: diagnostic
+    pin:
+      number: ${lipo_power_pin}
+      inverted: true
+      mode:
+        input: true
+
+  - platform: gpio
+    id: lipo_charging
+    name: "${friendly_name} Battery Charging"
+    device_class: battery_charging
+    entity_category: diagnostic
+    pin:
+      number: ${lipo_charge_pin}
+      inverted: true
+      mode:
+        input: true

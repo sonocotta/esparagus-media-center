@@ -1,0 +1,53 @@
+# ============================================================
+# Monitoring - LiPo Battery Voltage (Optional)
+# ============================================================
+# Reads the cell voltage through the on-board resistive divider.
+#
+# On the Group-Alarm-Bot rev 2505 the divider is R24 = 1M from VBAT
+# to the ADC and R23 = 510K from the ADC to ground (plus a 100nF
+# filter cap), so the reading is scaled back up by
+# (1000 + 510) / 510 = 2.96. A full 4.2V cell therefore presents
+# ~1.42V at the pin, which fits the 6db attenuation range.
+#
+# Verify the ratio against a multimeter on any board you have not
+# confirmed: an unpopulated divider leaves the pin floating and the
+# filters below turn leakage into a steady, plausible-looking and
+# entirely fake battery voltage rather than an error.
+#
+# Requires substitutions:
+#   - friendly_name
+#   - lipo_voltage_pin
+# Optional substitutions:
+#   - lipo_divider_ratio      (default 2.96)
+#   - lipo_adc_attenuation    (default 6db)
+#   - lipo_update_interval    (default 60s)
+# ============================================================
+
+substitutions:
+  lipo_divider_ratio: "2.96"
+  lipo_adc_attenuation: 6db
+  lipo_update_interval: 60s
+
+sensor:
+  - platform: adc
+    id: lipo_voltage
+    name: "${friendly_name} Battery Voltage"
+    pin: ${lipo_voltage_pin}
+    attenuation: ${lipo_adc_attenuation}
+    update_interval: ${lipo_update_interval}
+    unit_of_measurement: V
+    device_class: voltage
+    state_class: measurement
+    entity_category: diagnostic
+    samples: 16
+    sampling_mode: avg
+    accuracy_decimals: 2
+    filters:
+      - multiply: ${lipo_divider_ratio}
+      # Sliding median over the last 5 readings: rejects the dips
+      # the amplifier's current peaks cause without slowing the
+      # publish rate below lipo_update_interval.
+      - median:
+          window_size: 5
+          send_every: 1
+          send_first_at: 1

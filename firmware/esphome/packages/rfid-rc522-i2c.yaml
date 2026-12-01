@@ -1,0 +1,76 @@
+# ============================================================
+# RFID - RC522 tag reader (I2C)
+# ============================================================
+# The MFRC522 on the Group-Alarm-Bot's top board, strapped for I2C
+# and sharing the bus the TAS58xx DAC already declares.
+#
+# ADDRESS: 0x28, ESPHome's default, confirmed on the rev 2505
+# hardware - a build at 0x2A gets nothing but "Communication with
+# the MFRC522 might be down", a build at 0x28 comes up clean.
+#
+# Worth stating because the schematic misleads: it grounds the pin
+# the symbol calls A0 and pulls the one it calls A1 up through R4
+# (10K to 3V3), which reads like an address strap giving 0x2A. It
+# is not. In I2C mode the MFRC522 takes its address from the D1..D6
+# lines, which this board ties to ground, and the A0/A1 pins serve
+# another purpose. Trust the bus, not the pin names: the DAC
+# package's `i2c:` has `scan: true`, so the boot log names whatever
+# actually answered.
+#
+# Every tag presented is
+#   - logged at INFO, so UIDs can be collected over USB or OTA
+#     without Home Assistant in the loop,
+#   - published to the "Last Tag UID" text sensor, readable from
+#     the device page,
+#   - forwarded to Home Assistant as a `tag_scanned` event, which
+#     is what the "When a tag is scanned" automation trigger and
+#     the Tags panel listen to.
+#
+# Mapping a UID to an action is deliberately not done here: do it
+# in a Home Assistant automation and new tags need no reflash. For
+# offline operation add `binary_sensor: - platform: rc522` entries
+# with the UIDs to the board config instead.
+#
+# The reader's IRQ line is wired (through R25 to the MCU) but
+# ESPHome's rc522 component has no interrupt support - it polls on
+# `update_interval` - so `rfid_irq_pin` is documentation only. Do
+# not reuse that GPIO for anything else.
+#
+# Dependencies: an `i2c:` bus (dac-tas58xx.yaml declares it),
+#               `api:` for tag_scanned
+# Requires substitutions:
+#   - rfid_rst_pin
+# Optional substitutions:
+#   - rfid_address          (default 0x28; override only if a scan
+#                           shows the part answering elsewhere)
+#   - rfid_update_interval  (default 1s)
+# ============================================================
+
+substitutions:
+  rfid_address: "0x28"
+  rfid_update_interval: 1s
+
+rc522_i2c:
+  - id: rfid_reader
+    address: ${rfid_address}
+    reset_pin: ${rfid_rst_pin}
+    update_interval: ${rfid_update_interval}
+    on_tag:
+      then:
+        - logger.log:
+            format: "RFID tag scanned: %s"
+            args: ['x.c_str()']
+            level: INFO
+        - text_sensor.template.publish:
+            id: last_tag_uid
+            state: !lambda 'return x;'
+        - homeassistant.tag_scanned: !lambda 'return x;'
+
+text_sensor:
+  # Survives a disconnect from Home Assistant, which a tag_scanned
+  # event does not: handy while learning which tag is which.
+  - platform: template
+    id: last_tag_uid
+    name: "Last Tag UID"
+    icon: mdi:nfc-variant
+    update_interval: never
