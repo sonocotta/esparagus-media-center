@@ -16,6 +16,16 @@ substitutions:
   friendly_name: Louder-Esparagus-Plus-S3
   task_stack_in_psram: "true"
 
+  # ===== Optional Hardware Feature Toggles =====
+  # Accepts true/false, quoted or bare; anything that is not "true"
+  # (case-insensitive) disables the feature. A disabled feature is not merged
+  # at all, so it claims no GPIO and costs no flash - it is absent from the
+  # binary, not merely switched off at runtime.
+  # See firmware/esphome/README.md for the full notes.
+  enable_led: "true"    # WS2812 RGB LED on rgb_led_pin
+  enable_ir: "true"     # IR receiver on ir_rx_pin
+  enable_lan: "true"    # W5500 Ethernet on the SPI pins
+
   # ===== Board-Specific Pinouts =====
   # I2S audio pins
   i2s_lrclk_pin: GPIO15
@@ -145,9 +155,9 @@ network:
   # It decides which interface is brought up first, whose IP is reported, and which one
   # carries the default route. Failover is automatic: unplug the cable and traffic moves
   # to Wi-Fi, plug it back in and Ethernet takes over again.
-  priority:
-    - ethernet
-    - wifi
+  # With Ethernet off there is no `ethernet:` component to name here,
+  # so the list collapses to Wi-Fi only.
+  priority: "${ ['ethernet', 'wifi'] if enable_lan|string|lower == 'true' else ['wifi'] }"
 
 # ===== Packages =====
 packages:
@@ -166,16 +176,16 @@ packages:
       - firmware/esphome/packages/snapclient-addon-dac-enable.yaml
       - firmware/esphome/packages/snapclient-addon-tas58xx.yaml
 
-      - firmware/esphome/packages/light.yaml
-      - firmware/esphome/packages/ir-receiver.yaml
+      - firmware/esphome/packages/${ 'light' if enable_led|string|lower == 'true' else 'empty' }.yaml
+      - firmware/esphome/packages/${ 'ir-receiver' if enable_ir|string|lower == 'true' else 'empty' }.yaml
       - firmware/esphome/packages/rotary-encoder.yaml
 
       - firmware/esphome/packages/monitoring.yaml
       - firmware/esphome/packages/monitoring-wifi.yaml
-      - firmware/esphome/packages/monitoring-eth.yaml
+      - firmware/esphome/packages/${ 'monitoring-eth' if enable_lan|string|lower == 'true' else 'empty' }.yaml
       # Ethernet (W5500), running alongside `wifi:` via the network priority list above.
       # Shares the SPI pins with the display, so the display package must stay excluded.
-      - firmware/esphome/packages/ethernet-w5500.yaml
+      - firmware/esphome/packages/${ 'ethernet-w5500' if enable_lan|string|lower == 'true' else 'empty' }.yaml
 
       # Optional display configuration for TFT SPI display
       # - firmware/esphome/packages/tft-spi.yaml

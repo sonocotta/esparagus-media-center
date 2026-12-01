@@ -22,6 +22,14 @@ substitutions:
   friendly_name: Esparagus-Echo-Solo
   task_stack_in_psram: "true"
 
+  # ===== Optional Hardware Feature Toggles =====
+  # Accepts true/false, quoted or bare; anything that is not "true"
+  # (case-insensitive) disables the feature. A disabled feature is not merged
+  # at all, so it claims no GPIO and costs no flash - it is absent from the
+  # binary, not merely switched off at runtime.
+  # See firmware/esphome/README.md for the full notes.
+  enable_led: "true"    # WS2812 RGB LED on rgb_led_pin
+
   # ===== Board-Specific Pinouts =====
   # I2S audio pins
   i2s_lrclk_pin: GPIO8
@@ -111,10 +119,10 @@ packages:
     ref: main
     files:
       - firmware/esphome/packages/audio.yaml
-      - firmware/esphome/packages/sendspin.yaml
+      - firmware/esphome/packages/${ 'sendspin' if enable_led|string|lower == 'true' else 'sendspin-no-light' }.yaml
       - firmware/esphome/packages/sendspin-addon-dac-enable.yaml
 
       - firmware/esphome/packages/dac-switch.yaml
-      - firmware/esphome/packages/light.yaml
+      - firmware/esphome/packages/${ 'light' if enable_led|string|lower == 'true' else 'empty' }.yaml
       - firmware/esphome/packages/monitoring.yaml
       - firmware/esphome/packages/monitoring-wifi.yaml

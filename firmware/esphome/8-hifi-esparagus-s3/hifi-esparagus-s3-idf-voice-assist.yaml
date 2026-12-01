@@ -17,6 +17,14 @@ substitutions:
   friendly_name: Hifi-Esparagus-S3
   task_stack_in_psram: "true"
 
+  # ===== Optional Hardware Feature Toggles =====
+  # Accepts true/false, quoted or bare; anything that is not "true"
+  # (case-insensitive) disables the feature. A disabled feature is not merged
+  # at all, so it claims no GPIO and costs no flash - it is absent from the
+  # binary, not merely switched off at runtime.
+  # See firmware/esphome/README.md for the full notes.
+  enable_led: "true"    # WS2812 RGB LED on rgb_led_pin
+
   # ===== Board-Specific Pinouts =====
   # I2S audio pins
   i2s_lrclk_pin: GPIO15
@@ -126,7 +134,7 @@ packages:
     url: https://github.com/sonocotta/esparagus-media-center
     ref: main
     files:
-      - firmware/esphome/packages/light.yaml
+      - firmware/esphome/packages/${ 'light' if enable_led|string|lower == 'true' else 'empty' }.yaml
       - firmware/esphome/packages/monitoring.yaml
       - firmware/esphome/packages/monitoring-wifi.yaml
 
@@ -137,6 +145,6 @@ packages:
       - firmware/esphome/packages/microphone-i2s.yaml
       - firmware/esphome/packages/microphone.yaml
       - firmware/esphome/packages/audio.yaml
-      - firmware/esphome/packages/media-player.yaml
+      - firmware/esphome/packages/${ 'media-player' if enable_led|string|lower == 'true' else 'media-player-no-light' }.yaml
       - firmware/esphome/packages/media-player-addon-voice-assist.yaml
       - firmware/esphome/packages/voice-assist.yaml
