@@ -37,6 +37,7 @@ This directory contains ESPHome firmware configurations for all Esparagus Media 
     - [Customizing Device Name](#customizing-device-name)
     - [Customizing Pinout](#customizing-pinout)
     - [Choosing the TAS58xx EQ Layout](#choosing-the-tas58xx-eq-layout)
+    - [Optional Hardware Feature Toggles](#optional-hardware-feature-toggles)
     - [Advanced Configuration](#advanced-configuration)
   - [Secrets Management](#secrets-management)
     - [Setup Secrets File](#setup-secrets-file)
@@ -557,6 +558,52 @@ unconditionally, which the `tas58xx` component's `dev` branch rejects in PBTL
 mode. With the default `tas58xx_branch: main` the combination above is fine; if
 you switch that substitution to `dev`, configure `audio_dac:` inline instead
 (see the Audio-Brick TAS5828 notes above).
+
+### Optional Hardware Feature Toggles
+
+A board variant or DIY build may be missing the RGB LED, IR receiver, or W5500 Ethernet module, or may have an OLED or TFT screen wired up that the stock config leaves out. Rather than copying a config into your own YAML and editing the `packages:` block — which cuts you off from upstream updates — set the feature toggles and keep importing the config as a package:
+
+```yaml
+substitutions:
+  name: my-player
+  enable_lan: "false"     # no W5500 Ethernet module fitted
+  enable_oled: "true"     # SH1106 OLED wired to the SPI pins
+
+packages:
+  sonocotta_base:
+    url: https://github.com/sonocotta/esparagus-media-center
+    ref: main
+    files:
+      - firmware/esphome/5-audio-brick/audio-brick-idf-sendspin.yaml
+```
+
+Every board config carries the toggles its board actually supports — check the `# ===== Optional Hardware Feature Toggles =====` block at the top of the file you are importing. Setting a toggle a config does not define is harmless but does nothing.
+
+| Toggle | Default | Controls |
+| --- | --- | --- |
+| `enable_led` | `"true"` | WS2812 RGB LED on `rgb_led_pin`, and the playback handlers that drive it |
+| `enable_ir` | `"true"` | IR receiver on `ir_rx_pin` |
+| `enable_lan` | `"true"` | W5500 Ethernet, its diagnostic sensors, and the `network: priority:` list |
+| `enable_oled` | `"false"` | SH1106 OLED — clock when idle, track info when playing |
+| `enable_tft` | `"false"` | SPI TFT display, with the clock idle screen |
+
+Defaults follow what an Esparagus board carries **as shipped**: the RGB LED, IR receiver and W5500 Ethernet are populated, so those default to `"true"` and a build behaves exactly as it did before the toggles existed. The OLED and TFT are optional add-ons you wire yourself, so they default to `"false"`.
+
+> The sister repository [esp32-audio-dock](https://github.com/sonocotta/esp32-audio-dock) uses the same toggle names with different defaults — there only `enable_ir` is on, because the LED, Ethernet and displays are add-on modules on those boards.
+
+Notes:
+
+- A disabled feature is **not compiled in at all**. ESPHome expands the substitution expressions in the `files:` paths before fetching them, so the "off" branch resolves to `packages/empty.yaml`, which contributes nothing. There is no GPIO claimed, no entity published and no flash spent.
+- Values are accepted quoted or bare (`"false"`, `false`, `no`); anything that is not `true` (case-insensitive) disables the feature.
+- `enable_lan`, `enable_oled` and `enable_tft` are **mutually exclusive** — at most one may be on. The W5500 and both displays are wired to the same SPI pins, and the W5500 drives clk/mosi/miso itself rather than sharing the `spi:` component the display packages declare. Turning on two aborts the build with a message naming the conflict, instead of failing later on a pin assignment.
+- `enable_lan: "false"` also collapses the `network: priority:` list to Wi-Fi alone, since that list may only name interfaces that are actually configured.
+- `enable_led: "false"` also swaps `sendspin.yaml` for `sendspin-no-light.yaml`, or `media-player.yaml` for `media-player-no-light.yaml`, because the default playback handlers reference the LED by ID and that has to resolve at compile time. The snapclient configs need no swap — they never touch the LED.
+
+Where the toggles are **not** offered, and why:
+
+- **Configs that include `sendspin-addon-rotary.yaml` or `voice-assist-sendspin.yaml` have no `enable_led`.** Both `!extend` `rgb_front_led` — the rotary encoder uses it as its volume indicator and the voice assistant as its only state feedback — and there is no no-light variant of either. The LED is required rather than optional on those builds, and the config says so next to `light.yaml`. Their other toggles work normally.
+- **The `*-display.yaml` configs have no `enable_tft` or `enable_oled`.** They exist precisely to drive the TFT, so the display stays unconditional there. Use the plain config with `enable_tft: "true"` if you would rather switch it from your own YAML.
+- **`distribution/*.yaml`** is deliberately untouched. Those are the build inputs for the shipped factory images, which each ship one fixed hardware shape; they are not meant to be imported as packages.
 
 ### Advanced Configuration
 

@@ -124,6 +124,9 @@ packages:
     ref: main
     files:
       - firmware/esphome/packages/dac-switch.yaml
+      # The RGB LED is not optional in this config: the rotary-encoder /
+      # voice-assistant package above drives `rgb_front_led` directly, so
+      # there is no `enable_led` toggle here.
       - firmware/esphome/packages/light.yaml
       - firmware/esphome/packages/monitoring.yaml
       - firmware/esphome/packages/monitoring-wifi.yaml

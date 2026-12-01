@@ -17,6 +17,15 @@ substitutions:
   friendly_name: Hifi-Esparagus
   task_stack_in_psram: "false"
 
+  # ===== Optional Hardware Feature Toggles =====
+  # Accepts true/false, quoted or bare; anything that is not "true"
+  # (case-insensitive) disables the feature. A disabled feature is not merged
+  # at all, so it claims no GPIO and costs no flash - it is absent from the
+  # binary, not merely switched off at runtime.
+  # See firmware/esphome/README.md for the full notes.
+  enable_led: "true"    # WS2812 RGB LED on rgb_led_pin
+  enable_ir: "true"     # IR receiver on ir_rx_pin
+
   # ===== Board-Specific Pinouts =====
   # I2S Audio (PCM5100 DAC)
   i2s_lrclk_pin: GPIO25
@@ -89,9 +98,9 @@ packages:
     ref: main
     files:
       - firmware/esphome/packages/audio.yaml
-      - firmware/esphome/packages/media-player.yaml
+      - firmware/esphome/packages/${ 'media-player' if enable_led|string|lower == 'true' else 'media-player-no-light' }.yaml
       
-      - firmware/esphome/packages/light.yaml
-      - firmware/esphome/packages/ir-receiver.yaml
+      - firmware/esphome/packages/${ 'light' if enable_led|string|lower == 'true' else 'empty' }.yaml
+      - firmware/esphome/packages/${ 'ir-receiver' if enable_ir|string|lower == 'true' else 'empty' }.yaml
       - firmware/esphome/packages/monitoring.yaml
       - firmware/esphome/packages/monitoring-wifi.yaml
