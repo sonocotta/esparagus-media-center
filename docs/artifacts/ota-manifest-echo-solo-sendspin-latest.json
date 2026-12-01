@@ -1,14 +1,14 @@
 {
   "name": "echo-solo-sendspin",
-  "version": "2026.12.01-bfb0ac37",
+  "version": "2026.12.01-26f79f44",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "fdbf9e386ba48fbbbb7e0677bf3e37df",
+        "md5": "f05d59b708a5ecc6d04e9ab56fa7c636",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/echo-solo-sendspin/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/bfb0ac37",
-        "summary": "Esparagus Echo Solo Voice Assistant + Sendspin firmware 2026.12.01-bfb0ac37"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/26f79f44",
+        "summary": "Esparagus Echo Solo Voice Assistant + Sendspin firmware 2026.12.01-26f79f44"
       }
     }
   ],
