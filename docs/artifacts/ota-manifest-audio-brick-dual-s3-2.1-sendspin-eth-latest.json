@@ -1,14 +1,14 @@
 {
   "name": "audio-brick-dual-s3-2.1-sendspin-eth",
-  "version": "2026.12.01-28ccd002",
+  "version": "2026.12.01-bfb0ac37",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "344a13de0347ac96fb080b8d96933820",
+        "md5": "c8f6f3da2f1bf8531a5f2a01df9046c8",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/audio-brick-dual-s3-2.1-sendspin-eth/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/28ccd002",
-        "summary": "Esparagus Audio Brick Dual S3 2.1 (ESP32-S3) Sendspin Ethernet firmware 2026.12.01-28ccd002"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/bfb0ac37",
+        "summary": "Esparagus Audio Brick Dual S3 2.1 (ESP32-S3) Sendspin Ethernet firmware 2026.12.01-bfb0ac37"
       }
     }
   ],

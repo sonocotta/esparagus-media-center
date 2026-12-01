@@ -1,6 +1,6 @@
 {
   "name": "amped-esparagus-m-sendspin-tft",
-  "version": "2026.12.01-28ccd002",
+  "version": "2026.12.01-bfb0ac37",
   "home_assistant_domain": "esphome",
   "funding_url": "https://esphome.io/guides/supporters.html",
   "new_install_prompt_erase": true,

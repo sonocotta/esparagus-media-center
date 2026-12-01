@@ -1,14 +1,14 @@
 {
   "name": "louder-esparagus-sendspin-oled",
-  "version": "2026.12.01-28ccd002",
+  "version": "2026.12.01-bfb0ac37",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "md5": "3d58c7ce2e39d912ae54c40dd0b10ad4",
+        "md5": "597fd4c4ff22fcde3d575cee0b67f261",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/louder-esparagus-sendspin-oled/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/28ccd002",
-        "summary": "Louder-Esparagus Sendspin firmware (OLED screen) 2026.12.01-28ccd002"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/bfb0ac37",
+        "summary": "Louder-Esparagus Sendspin firmware (OLED screen) 2026.12.01-bfb0ac37"
       }
     }
   ],

@@ -1,14 +1,14 @@
 {
   "name": "amped-esparagus-m-sendspin",
-  "version": "2026.12.01-28ccd002",
+  "version": "2026.12.01-bfb0ac37",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "md5": "6ff3a1c5478eb50f97812f921d7fefc4",
+        "md5": "acb12afdcf71841361c0a002d5c5072b",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/amped-esparagus-m-sendspin/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/28ccd002",
-        "summary": "Amped-Esparagus (rev M, TPA3118) Sendspin firmware 2026.12.01-28ccd002"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/bfb0ac37",
+        "summary": "Amped-Esparagus (rev M, TPA3118) Sendspin firmware 2026.12.01-bfb0ac37"
       }
     }
   ],
