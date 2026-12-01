@@ -1,6 +1,6 @@
 {
   "name": "louder-esparagus-plus-s3-sendspin-tft",
-  "version": "2026.11.29-79d999e4",
+  "version": "2026.12.01-28ccd002",
   "home_assistant_domain": "esphome",
   "funding_url": "https://esphome.io/guides/supporters.html",
   "new_install_prompt_erase": true,
