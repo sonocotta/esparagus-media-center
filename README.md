@@ -148,7 +148,7 @@ With the Amped Esparagus, I'm implementing and testing a new updated look with e
 
 **Where to buy:**
 
-- Amped Esparagus at [Lectronz](https://lectronz.com/products/amped-esparagus) and [Tindie](https://www.tindie.com/products/sonocotta/amped-esparagus-media-center/)
+- Amped Esparagus and Amped Esparagus Plus (S3) at [Lectronz](https://lectronz.com/products/amped-esparagus), [Elecrow](https://www.elecrow.com/amped-esparagus-media-center.html), and [Tindie](https://www.tindie.com/products/sonocotta/amped-esparagus-media-center/)
 
 ## Esparagus Audio Brick
 
@@ -180,7 +180,7 @@ Software was a little problematic at the beginning, as most open source projects
 
 ## Features
 
-|  | [HiFi Esparagus](https://www.tindie.com/products/sonocotta/esparagus-hifi-medialink/) | [Loud Esparagus](https://www.tindie.com/products/sonocotta/loud-esparagus-media-center/) | [Louder Esparagus](https://www.tindie.com/products/sonocotta/louder-esparagus-media-center/) | Louder Esparagus Plus (S3) | [Amped Esparagus](https://www.tindie.com/products/sonocotta/amped-esparagus-media-center/) | Amped Esparagus Plus (S3) | [Esparagus Audio Brick](https://www.crowdsupply.com/sonocotta/esparagus-audio-brick) | Esparagus Audio Brick Daul DAC |
+|  | [HiFi Esparagus](https://www.tindie.com/products/sonocotta/esparagus-hifi-medialink/) | [Loud Esparagus](https://www.tindie.com/products/sonocotta/loud-esparagus-media-center/) | [Louder Esparagus](https://www.tindie.com/products/sonocotta/louder-esparagus-media-center/) | Louder Esparagus Plus (S3) | [Amped Esparagus](https://www.tindie.com/products/sonocotta/amped-esparagus-media-center/) | [Amped Esparagus Plus (S3)](https://www.elecrow.com/amped-esparagus-media-center.html) | [Esparagus Audio Brick](https://www.crowdsupply.com/sonocotta/esparagus-audio-brick) | Esparagus Audio Brick Daul DAC |
 |---|---|---|---|---|---|---|---|---|
 | Image | ![DSC_0709](https://github.com/sonocotta/esparagus-hifi-medialink/assets/98712315/ea45f1d2-32b5-4f12-a63c-a8e403cb22db) | ![DSC_0706](https://github.com/sonocotta/esparagus-hifi-medialink/assets/5459747/2556b8ff-1827-4e03-8e28-31e40199943c) | ![DSC_0713](https://github.com/sonocotta/esparagus-media-center/assets/5459747/14d54647-2b7e-4b1a-9a8e-135a1598eb02) | ![DSC_0022](https://github.com/user-attachments/assets/b8242491-d2fd-4464-aeb8-ef797190a4ba) | ![DSC_0022](https://github.com/user-attachments/assets/b8242491-d2fd-4464-aeb8-ef797190a4ba) | ![DSC_0022](https://github.com/user-attachments/assets/b8242491-d2fd-4464-aeb8-ef797190a4ba) | ![image](https://github.com/user-attachments/assets/89792e6c-e530-4c2b-8e8a-6ce86c9a98dc) | ![image](https://github.com/user-attachments/assets/df78090e-6869-4d63-a812-e7a53d5559a0)
 | MCU | ESP32-WROVER-N8R8 or ESP32-S3-WROOM-N8R8 | ESP32-WROVER-N8R8 | ESP32-WROVER-N16R8 | ESP32-S3 (8MB flash + octal PSRAM) | ESP32-WROVER-N16R8 | ESP32-S3 (8MB flash + octal PSRAM) | ESP32-WROVER-N8R8 or ESP32-S3-WROOM-N8R8 | ESP32-S3-WROOM-N8R8 |
@@ -1040,5 +1040,5 @@ You may support our work by ordering this product at Tindie
 - HiFi Esparagus at [Lectronz](https://lectronz.com/products/hifi-esparagus), [Elecrow](https://www.elecrow.com/hifi-esparagus.html), and [Tindie](https://www.tindie.com/products/sonocotta/esparagus-hifi-medialink/)
 - Loud Esparagus at [Lectronz](https://lectronz.com/products/loud-esparagus), [Elecrow](https://www.elecrow.com/loud-esparagus.html), and [Tindie](https://www.tindie.com/products/sonocotta/loud-esparagus-media-center/)
 - Louder Esparagus at [Lectronz](https://lectronz.com/products/louder-esparagus), [Elecrow](https://www.elecrow.com/louder-esparagus-media-center.html), and [Tindie](https://www.tindie.com/products/sonocotta/louder-esparagus-media-center/)
-- Amped Esparagus at [Lectronz](https://lectronz.com/products/amped-esparagus) and [Tindie](https://www.tindie.com/products/sonocotta/amped-esparagus-media-center/)
+- Amped Esparagus and Amped Esparagus Plus (S3) at [Lectronz](https://lectronz.com/products/amped-esparagus), [Elecrow](https://www.elecrow.com/amped-esparagus-media-center.html), and [Tindie](https://www.tindie.com/products/sonocotta/amped-esparagus-media-center/)
 - Esparagus Audio Brick at [Lectronz](https://lectronz.com/products/esparagus-audio-brick), [Tindie](https://www.tindie.com/products/sonocotta/esparagus-audio-brick/) and [Elecrow](https://www.elecrow.com/esparagus-audio-brick.html)
