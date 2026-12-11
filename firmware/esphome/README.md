@@ -26,6 +26,7 @@ This directory contains ESPHome firmware configurations for all Esparagus Media 
     - [Standard Media Player](#standard-media-player)
     - [Snapclient](#snapclient)
     - [Sendspin](#sendspin)
+      - [Sendspin Duplex: Player and Mic Source on One Board](#sendspin-duplex-player-and-mic-source-on-one-board)
     - [Voice Assistant](#voice-assistant)
   - [Quick Start](#quick-start)
   - [Building and Flashing](#building-and-flashing)
@@ -171,6 +172,7 @@ All examples allow 3 DSP configurations:
 - `audio-brick-s3-idf-sendspin.yaml` - Sendspin synchronized playback
 - `audio-brick-s3-idf-voice-assist.yaml` - Local voice assistant (wake word + media player with ducking)
 - `audio-brick-s3-idf-voice-assist-sendspin.yaml` - Voice assistant combined with Sendspin multi-room playback
+- `audio-brick-s3-idf-sendspin-duplex.yaml` - ⚠️ **Experimental/debug.** Sendspin player *and* Sendspin source on one hub: normal playback plus the onboard microphone streamed into Music Assistant as an input (see [Sendspin Duplex](#sendspin-duplex-player-and-mic-source-on-one-board))
 
 All examples allow 3 DSP configurations:
 
@@ -214,6 +216,7 @@ The new driver also allows to adjust gain for both channels, which is essentiall
 - `hifi-esparagus-s3-idf-sendspin.yaml` - Sendspin synchronized playback
 - `hifi-esparagus-s3-idf-voice-assist.yaml` - Local voice assistant (wake word + media player with ducking)
 - `hifi-esparagus-s3-idf-voice-assist-sendspin.yaml` - Voice assistant combined with Sendspin multi-room playback
+- `hifi-esparagus-s3-idf-sendspin-duplex.yaml` - ⚠️ **Experimental/debug.** Sendspin player *and* Sendspin source on one hub: normal playback plus the onboard microphone streamed into Music Assistant as an input (see [Sendspin Duplex](#sendspin-duplex-player-and-mic-source-on-one-board))
 
 See [Home Assistant: HiFi-Esparagus-S3](../../README.md#home-assistant-hifi-esparagus-s3) in the main README for flashing notes specific to this board's USB-only Revision H.
 
@@ -246,6 +249,7 @@ See [Home Assistant: HiFi-Esparagus-S3](../../README.md#home-assistant-hifi-espa
 - `amped-esparagus-plus-s3-sendspin.yaml` - Sendspin synchronized playback
 - `amped-esparagus-plus-s3-voice-assist.yaml` - Local voice assistant (wake word + media player with ducking)
 - `amped-esparagus-plus-s3-voice-assist-sendspin.yaml` - Voice assistant combined with Sendspin multi-room playback
+- `amped-esparagus-plus-s3-sendspin-duplex.yaml` - ⚠️ **Experimental/debug.** Sendspin player *and* Sendspin source on one hub: normal playback plus the onboard microphone streamed into Music Assistant as an input (see [Sendspin Duplex](#sendspin-duplex-player-and-mic-source-on-one-board))
 
 Only the Sendspin configuration ships as a factory/OTA image today (see the web installer); the other variants are dev configs, flashed and adopted via the ESPHome Dashboard.
 
@@ -264,6 +268,7 @@ Only the Sendspin configuration ships as a factory/OTA image today (see the web 
 - `louder-esparagus-plus-s3-sendspin.yaml` - Sendspin synchronized playback
 - `louder-esparagus-plus-s3-voice-assist.yaml` - Local voice assistant (wake word + media player with ducking)
 - `louder-esparagus-plus-s3-voice-assist-sendspin.yaml` - Voice assistant combined with Sendspin multi-room playback
+- `louder-esparagus-plus-s3-sendspin-duplex.yaml` - ⚠️ **Experimental/debug.** Sendspin player *and* Sendspin source on one hub: normal playback plus the onboard microphone streamed into Music Assistant as an input (see [Sendspin Duplex](#sendspin-duplex-player-and-mic-source-on-one-board))
 
 Only the Sendspin configuration ships as a factory/OTA ESPHome image today (see the web installer); the other ESPHome variants are dev configs, flashed and adopted via the ESPHome Dashboard. A Squeezelite-ESP32 build (16-bit and 32-bit) is also available from the web installer.
 
@@ -386,6 +391,42 @@ To pair a player:
 The sensor is empty whenever no pairing is in progress. After 20 wrong codes in a row the device stops accepting new attempts; restart it to try again.
 
 Without Home Assistant there is currently no way to read the code: it isn't logged, and these configs don't show it on a display yet. In that case keep using the player unpaired.
+
+#### Sendspin Duplex: Player and Mic Source on One Board
+
+**Files**: `*-sendspin-duplex.yaml` - ⚠️ **experimental/debug, not product configurations**
+
+Every board with an onboard I2S microphone has a duplex config that gives it *both* Sendspin roles on one hub: the usual synchronized player, plus the microphone offered to Music Assistant as a *source* that can be routed to any other player or group. Music Assistant sees one device it can both play to and pull audio from. These configs are test benches for two open questions: how each board's mic sounds as a Sendspin source, and whether a single ESP32-S3 has the CPU, PSRAM and Wi-Fi headroom to stream audio both ways at once.
+
+| Board | Config | Mic | I2S channel |
+| --- | --- | --- | --- |
+| Echo Solo | `10-echo-solo/echo-solo-idf-sendspin-duplex.yaml` | I2S MEMS | right |
+| Echo Duo | `6-echo-duo/echo-duo-idf-sendspin-duplex.yaml` | I2S MEMS | right |
+| HiFi-Esparagus-S3 | `8-hifi-esparagus-s3/hifi-esparagus-s3-idf-sendspin-duplex.yaml` | ICS-43432 | right |
+| Audio Brick S3 | `5-audio-brick-s3/audio-brick-s3-idf-sendspin-duplex.yaml` | ICS-43434 (on the schematic, not on the standard BOM: check that it is fitted) | left |
+| Amped-Esparagus-Plus-S3 | `11-amped-esapragus-plus-s3/amped-esparagus-plus-s3-sendspin-duplex.yaml` | ICS-43432 | right |
+| Louder-Esparagus-Plus-S3 | `12-louder-esparagus-plus-s3/louder-esparagus-plus-s3-sendspin-duplex.yaml` | ICS-43432 | right |
+
+Each one takes the player side unchanged from the board's `*-sendspin.yaml` (the `audio.yaml` + `sendspin.yaml` + DAC package stack) and adds a second I2S bus for the microphone plus a `source:` block on the same `sendspin:` hub. The capture side is inlined in each config rather than packaged, so the experiment cannot break the shipping configs. To keep the moving parts down, optional peripherals that share pins or the SPI bus (Ethernet, displays, IR receiver) are left out and Wi-Fi is the only network; each config lists what was dropped and where to copy it back from.
+
+Extra entities beyond the usual Sendspin player set:
+
+| Entity | What it does |
+| --- | --- |
+| **Mic Source Streaming** (binary sensor) | On while the server is actually pulling audio from the mic. Read from the hub, so it stays right across reconnects. |
+| **Mic Signal** (switch) | The source's "something is playing here" hint to the server. Starts on; turn it off to see how the server handles a source going quiet. |
+| **Mic Mute** (switch) | Mutes the mic in the driver while the stream keeps running - separates a dead capture path from a mic that hears nothing, and breaks a feedback loop without ending the test. |
+| **Unpaired Access** (switch) | Lets Music Assistant connect without pairing. Starts on, matching the shipping configs. |
+
+Notes for whoever runs them:
+
+- **Don't route the mic to the same board's player.** The speakers feed straight back into the mic. Send the mic to a *different* player (or a group that excludes this one) and play music to this board from elsewhere - which is also what makes it a genuine duplex test rather than a loopback.
+- **Node names end in `-duplex`** (for example `louder-esparagus-plus-s3-duplex`), so an experiment can run next to a production board without colliding in mDNS or Home Assistant. The model reported to the Sendspin server is still the board's own name.
+- **Loud static means the wrong I2S channel.** These mics drive only the half of the I2S frame their L/R strap selects and leave the other half floating. If the stream is pure noise, flip `i2s_mic_channel` between `left` and `right`.
+- **Watch the diagnostics** while both directions run: Loop Time, Heap Free, Heap Max Block, Free PSRAM and CPU Temperature. They ship `disabled_by_default`, so enable them on the device page - no reflash needed.
+- **Knobs in `substitutions:`** if it runs out of road: `source_bits_per_sample` and `source_gain_factor` (a MEMS mic is quiet once converted down to 16 bits; the configs start at 64, the value tuned on the sister Louder-ESP32-Pro board's ICS-43432, and it has not yet been tuned on these boards). `mic_sample_rate` is 48000 and should not go to a voice rate to save CPU - the ICS-4343x mics need a 64 × fs bit clock and are specified only from the low 20s of kHz upwards, so 32000 is the lowest sane step. The Wi-Fi and TCP buffer sizes in `sdkconfig_options` are the next thing to look at if capture stutters while playback runs.
+- **Requires ESPHome 2026.11.0 or later** for the Sendspin source role.
+- The Audio Brick Dual S3 also has a mic footprint on its schematic, but its mic pins are not confirmed yet, so it has no duplex config.
 
 ---
 
