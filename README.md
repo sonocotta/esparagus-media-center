@@ -408,6 +408,8 @@ Available in all hardware variant directories:
 
 **Pairing with Music Assistant:** Music Assistant 2.11 and newer can pair with a Sendspin player and may ask for a pairing code. The code appears in Home Assistant as the device's **Sendspin Pairing Code** sensor. Pairing is optional: unpaired (guest) playback keeps working as before. See [Pairing with Music Assistant](/firmware/esphome/README.md#pairing-with-music-assistant) for the steps.
 
+**Duplex (experimental):** boards with an onboard microphone (Echo Solo, Echo Duo, HiFi-Esparagus-S3, Audio Brick S3, Amped-Esparagus-Plus-S3, Louder-Esparagus-Plus-S3) also have a `*-sendspin-duplex.yaml` debug config. It runs the Sendspin player and streams the mic into Music Assistant as a Sendspin source, both from one device. See [Sendspin Duplex](/firmware/esphome/README.md#sendspin-duplex-player-and-mic-source-on-one-board).
+
 #### Voice Assistant (ESP32-S3 only)
 
 Local, off-grid voice assistant configurations bring on-device wake-word detection and Home Assistant's Assist pipeline directly to the device, without depending on cloud services. See the [ESPHome Firmware Guide](/firmware/esphome/README.md#voice-assistant) for detailed information.
