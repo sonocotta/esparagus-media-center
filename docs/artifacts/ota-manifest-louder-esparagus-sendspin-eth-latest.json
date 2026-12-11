@@ -1,14 +1,14 @@
 {
   "name": "louder-esparagus-sendspin-eth",
-  "version": "2026.12.01-26f79f44",
+  "version": "2026.12.11-36bd2519",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "md5": "cefae9da3215d608e947a9993c027ed3",
+        "md5": "7665c649e73bc7a62ac51aec21002719",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/louder-esparagus-sendspin-eth/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/26f79f44",
-        "summary": "Louder-Esparagus Sendspin Ethernet firmware 2026.12.01-26f79f44"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/36bd2519",
+        "summary": "Louder-Esparagus Sendspin Ethernet firmware 2026.12.11-36bd2519"
       }
     }
   ],
