@@ -9,3 +9,10 @@ firmware/esphome/7-group-alarm-bot/group-alarm-bot-s3-idf-snapclient.yaml
 firmware/esphome/7-group-alarm-bot/group-alarm-bot-s3-idf-sendspin.yaml
 firmware/esphome/distribution/hifi-esparagus-s3-idf-voice-assist-sendspin.factory.yaml
 firmware/esphome/distribution/hifi-esparagus-s3-idf-voice-assist-sendspin.yaml
+
+# Claude Code personal overrides (never commit: holds machine paths + grants)
+.claude/settings.local.json
+
+# Local test-bench / experiment scratch: debug overlays, capture logs and
+# analysis scripts. Kept out of the repo so the shipping configs stay clean.
+firmware/esphome/experiments/

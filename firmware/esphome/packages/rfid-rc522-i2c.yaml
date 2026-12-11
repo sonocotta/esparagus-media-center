@@ -61,16 +61,27 @@ rc522_i2c:
             format: "RFID tag scanned: %s"
             args: ['x.c_str()']
             level: INFO
-        - text_sensor.template.publish:
-            id: last_tag_uid
-            state: !lambda 'return x;'
+        - lambda: id(last_tag_uid_value) = x;
+        - component.update: last_tag_uid
         - homeassistant.tag_scanned: !lambda 'return x;'
+
+globals:
+  # Backs the text sensor below. Without it the sensor would have no
+  # state until the first tag was ever presented, and Home Assistant
+  # shows a state-less entity as unavailable rather than unknown.
+  - id: last_tag_uid_value
+    type: std::string
+    restore_value: false
+    initial_value: '"none"'
 
 text_sensor:
   # Survives a disconnect from Home Assistant, which a tag_scanned
-  # event does not: handy while learning which tag is which.
+  # event does not: handy while learning which tag is which. Reads
+  # the global, so it publishes "none" at boot and the UID the moment
+  # on_tag updates it.
   - platform: template
     id: last_tag_uid
     name: "Last Tag UID"
     icon: mdi:nfc-variant
-    update_interval: never
+    lambda: 'return id(last_tag_uid_value);'
+    update_interval: 60s
