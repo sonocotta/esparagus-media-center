@@ -1,14 +1,14 @@
 {
   "name": "amped-esparagus-m-sendspin-tft",
-  "version": "2026.12.11-36bd2519",
+  "version": "2026.12.15-91cce435",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "md5": "17c847e63c6f77c40012e0bc684e759f",
+        "md5": "4fe71ede7a6eccbaf9e94bdf6376bb96",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/amped-esparagus-m-sendspin-tft/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/36bd2519",
-        "summary": "Amped-Esparagus (rev M, TPA3118) Sendspin firmware (TFT screen) 2026.12.11-36bd2519"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/91cce435",
+        "summary": "Amped-Esparagus (rev M, TPA3118) Sendspin firmware (TFT screen) 2026.12.15-91cce435"
       }
     }
   ],

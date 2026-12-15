@@ -1,6 +1,6 @@
 {
   "name": "amped-esparagus-sendspin",
-  "version": "2026.12.11-36bd2519",
+  "version": "2026.12.15-91cce435",
   "home_assistant_domain": "esphome",
   "funding_url": "https://esphome.io/guides/supporters.html",
   "new_install_prompt_erase": true,

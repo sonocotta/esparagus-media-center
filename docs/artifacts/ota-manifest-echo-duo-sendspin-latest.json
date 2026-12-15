@@ -1,14 +1,14 @@
 {
   "name": "echo-duo-sendspin",
-  "version": "2026.12.11-36bd2519",
+  "version": "2026.12.15-91cce435",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "151ed59779206c5f4081e3dab567ae84",
+        "md5": "14c42b646ca1e75a048d6b0188f37b9d",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/echo-duo-sendspin/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/36bd2519",
-        "summary": "Esparagus Echo Duo Voice Assistant + Sendspin firmware 2026.12.11-36bd2519"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/91cce435",
+        "summary": "Esparagus Echo Duo Voice Assistant + Sendspin firmware 2026.12.15-91cce435"
       }
     }
   ],
