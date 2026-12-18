@@ -83,6 +83,7 @@ micro_wake_word:
   id: mww
   models:
     - model: ${wake_word}
+    - model: hey_jarvis
   microphone: voice_assistant_mic
   on_wake_word_detected:
     - if:
@@ -137,6 +138,9 @@ micro_wake_word:
 
 voice_assistant:
   id: va
+  # Report the micro_wake_word models to Home Assistant, so its "Wake word"
+  # selects can list and switch them (they stay unavailable otherwise).
+  micro_wake_word: mww
   microphone: voice_assistant_mic
   media_player: external_media_player
   use_wake_word: false
