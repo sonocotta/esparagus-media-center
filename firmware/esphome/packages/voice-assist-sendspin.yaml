@@ -16,6 +16,7 @@
 substitutions:
   # Voice Assistant Configuration
   wake_word: okay_nabu
+  wake_word_2: hey_jarvis  # second model, offered in HA's "Wake word 2" select
   media_player_led_control: "false"  # disable media-player LED control; voice-assist manages LEDs
   speaker_volume: 60%
   voice_assist_idle_phase_id: '1'
@@ -83,6 +84,7 @@ micro_wake_word:
   id: mww
   models:
     - model: ${wake_word}
+    - model: ${wake_word_2}
   microphone: voice_assistant_mic
   on_wake_word_detected:
     - if:
@@ -137,6 +139,9 @@ micro_wake_word:
 
 voice_assistant:
   id: va
+  # Report the micro_wake_word models to Home Assistant, so its "Wake word"
+  # selects can list and switch them (they stay unavailable otherwise).
+  micro_wake_word: mww
   microphone: voice_assistant_mic
   media_player: external_media_player
   use_wake_word: false
