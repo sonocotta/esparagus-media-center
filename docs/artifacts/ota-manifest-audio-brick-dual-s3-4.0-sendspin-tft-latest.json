@@ -1,14 +1,14 @@
 {
   "name": "audio-brick-dual-s3-4.0-sendspin-tft",
-  "version": "2026.12.15-91cce435",
+  "version": "2026.12.18-73b422d4",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "4df9a2b2ff4640c57abd5ed109b66943",
+        "md5": "70f08084665e90f1f801bab862f23b22",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/audio-brick-dual-s3-4.0-sendspin-tft/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/91cce435",
-        "summary": "Audio Brick Dual S3 (4.0: four channels) Sendspin firmware (TFT screen) 2026.12.15-91cce435"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/73b422d4",
+        "summary": "Audio Brick Dual S3 (4.0: four channels) Sendspin firmware (TFT screen) 2026.12.18-73b422d4"
       }
     }
   ],

@@ -1,14 +1,14 @@
 {
   "name": "hifi-esparagus-sendspin",
-  "version": "2026.12.15-91cce435",
+  "version": "2026.12.18-73b422d4",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "md5": "195d7013c50539860e7c3463000ca3df",
+        "md5": "a01e7feea5b7f3fd85b02b77d57fa526",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/hifi-esparagus-sendspin/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/91cce435",
-        "summary": "HiFi-Esparagus Sendspin firmware 2026.12.15-91cce435"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/73b422d4",
+        "summary": "HiFi-Esparagus Sendspin firmware 2026.12.18-73b422d4"
       }
     }
   ],
