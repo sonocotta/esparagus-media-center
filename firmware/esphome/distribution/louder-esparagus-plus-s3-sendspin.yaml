@@ -80,7 +80,7 @@ substitutions:
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
-  min_version: 2026.11.0
+  min_version: 2026.12.0
   name_add_mac_suffix: false
 
 esp32:
@@ -182,3 +182,20 @@ packages:
       # Keeping it out of here is what lets the Ethernet image `wifi: !remove`
       # without stranding a wifi_signal sensor that then fails validation.
 
+media_source:
+  - id: !extend sendspin_source
+    bits_per_sample: 24
+    decode_memory: psram
+    task_stack_in_psram: ${task_stack_in_psram}
+  - id: !extend http_media_source
+    task_stack_in_psram: ${task_stack_in_psram}
+  - id: !extend http_announcement_source
+    task_stack_in_psram: ${task_stack_in_psram}
+
+speaker:
+  - id: !extend media_resampling_speaker
+    bits_per_sample: 24
+  - id: !extend mixer_speaker_id
+    bits_per_sample: 24
+  - id: !extend i2s_speaker_id
+    bits_per_sample: 32bit  # Carry 24-bit samples in 32-bit I2S slots.

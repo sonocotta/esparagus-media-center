@@ -26,6 +26,13 @@ substitutions:
   enable_lan: "true"    # W5500 Ethernet on the SPI pins
   enable_tft: "false"   # ILI934x TFT on the SPI pins
 
+  # ESPHome 2026.12.0 uses W5500 1.0.1 without the RX stall fix (espressif/esp-eth-drivers#203).
+  w5500_driver:
+    name: espressif/w5500
+    source: https://github.com/esphome-libs/esp-eth-drivers.git
+    ref: f820b7a1c6d2032af1307b838e70e13a0514b6a9
+    path: w5500
+
   # ===== Board-Specific Pinouts =====
   # I2S audio pins
   i2s_lrclk_pin: GPIO15
@@ -84,7 +91,7 @@ substitutions:
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
-  min_version: 2026.11.0
+  min_version: 2026.12.0
   name_add_mac_suffix: false
 
 esp32:
@@ -96,6 +103,7 @@ esp32:
   framework:
     type: esp-idf
     version: recommended
+    components: "${ [w5500_driver] if enable_lan|string|lower == 'true' else [] }"
     advanced:
       # Keep only the generic SPI flash driver. ESP-IDF otherwise links one
       # driver per vendor (gd, issi, mxic, winbond, boya, th) and uses just the
@@ -206,3 +214,21 @@ packages:
   toggle_guard_spi:
     ${ {} if not ((enable_lan|string|lower == 'true' and enable_tft|string|lower == 'true'))
           else error_enable_lan_and_enable_tft_share_the_spi_pins_enable_at_most_one }
+
+media_source:
+  - id: !extend sendspin_source
+    bits_per_sample: 24
+    decode_memory: psram
+    task_stack_in_psram: ${task_stack_in_psram}
+  - id: !extend http_media_source
+    task_stack_in_psram: ${task_stack_in_psram}
+  - id: !extend http_announcement_source
+    task_stack_in_psram: ${task_stack_in_psram}
+
+speaker:
+  - id: !extend media_resampling_speaker
+    bits_per_sample: 24
+  - id: !extend mixer_speaker_id
+    bits_per_sample: 24
+  - id: !extend i2s_speaker_id
+    bits_per_sample: 32bit  # Carry 24-bit samples in 32-bit I2S slots.
