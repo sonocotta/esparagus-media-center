@@ -44,6 +44,15 @@ packages:
       - firmware/esphome/packages/ethernet-w5500-esp32.yaml
       - firmware/esphome/packages/monitoring-eth.yaml
 
+esp32:
+  framework:
+    components:
+      # Include the RX stall fix from espressif/esp-eth-drivers#203.
+      - name: espressif/w5500
+        source: https://github.com/esphome-libs/esp-eth-drivers.git
+        ref: f820b7a1c6d2032af1307b838e70e13a0514b6a9
+        path: w5500
+
 esphome:
   name_add_mac_suffix: true
   project:
