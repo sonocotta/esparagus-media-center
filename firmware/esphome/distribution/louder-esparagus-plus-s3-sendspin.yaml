@@ -185,12 +185,6 @@ packages:
 media_source:
   - id: !extend sendspin_source
     bits_per_sample: 24
-    decode_memory: psram
-    task_stack_in_psram: ${task_stack_in_psram}
-  - id: !extend http_media_source
-    task_stack_in_psram: ${task_stack_in_psram}
-  - id: !extend http_announcement_source
-    task_stack_in_psram: ${task_stack_in_psram}
 
 speaker:
   - id: !extend media_resampling_speaker
