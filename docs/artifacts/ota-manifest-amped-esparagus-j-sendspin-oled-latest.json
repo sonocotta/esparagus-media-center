@@ -1,14 +1,14 @@
 {
   "name": "amped-esparagus-j-sendspin-oled",
-  "version": "2026.12.18-73b422d4",
+  "version": "2026.12.27-632b6169",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "md5": "19c9ec021bdafd446f7f00682d6db20c",
+        "md5": "d13ad2d12bf0927fa0bb4a95a7ff786d",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/amped-esparagus-j-sendspin-oled/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/73b422d4",
-        "summary": "Amped-Esparagus (rev J->K, TPA3128) Sendspin firmware (OLED screen) 2026.12.18-73b422d4"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/632b6169",
+        "summary": "Amped-Esparagus (rev J->K, TPA3128) Sendspin firmware (OLED screen) 2026.12.27-632b6169"
       }
     }
   ],

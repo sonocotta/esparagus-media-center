@@ -1,14 +1,14 @@
 {
   "name": "loud-esparagus-sendspin",
-  "version": "2026.12.18-73b422d4",
+  "version": "2026.12.27-632b6169",
   "builds": [
     {
       "chipFamily": "ESP32",
       "ota": {
-        "md5": "bb5cb1d4c8006808fff398834f356abc",
+        "md5": "3124ac7eb41331faea37bebc0c2840d5",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/loud-esparagus-sendspin/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/73b422d4",
-        "summary": "Loud-Esparagus Sendspin firmware 2026.12.18-73b422d4"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/632b6169",
+        "summary": "Loud-Esparagus Sendspin firmware 2026.12.27-632b6169"
       }
     }
   ],

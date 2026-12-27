@@ -1,6 +1,6 @@
 {
   "name": "loud-esparagus-sendspin",
-  "version": "2026.12.18-73b422d4",
+  "version": "2026.12.27-632b6169",
   "home_assistant_domain": "esphome",
   "funding_url": "https://esphome.io/guides/supporters.html",
   "new_install_prompt_erase": true,

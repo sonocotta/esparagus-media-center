@@ -1,14 +1,14 @@
 {
   "name": "amped-esparagus-plus-s3-sendspin-eth",
-  "version": "2026.12.18-73b422d4",
+  "version": "2026.12.27-632b6169",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "ota": {
-        "md5": "353502563628116a8b6b88e9bc49f15f",
+        "md5": "15dd37cb29774667d6d051d13514c88a",
         "path": "https://sonocotta.github.io/esparagus-media-center/artifacts/binaries/esphome/amped-esparagus-plus-s3-sendspin-eth/firmware.ota.bin",
-        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/73b422d4",
-        "summary": "Amped-Esparagus-Plus-S3 Sendspin Ethernet firmware 2026.12.18-73b422d4"
+        "release_url": "https://github.com/sonocotta/esparagus-media-center/commit/632b6169",
+        "summary": "Amped-Esparagus-Plus-S3 Sendspin Ethernet firmware 2026.12.27-632b6169"
       }
     }
   ],
