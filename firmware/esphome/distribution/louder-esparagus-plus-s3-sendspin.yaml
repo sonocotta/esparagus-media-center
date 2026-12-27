@@ -21,6 +21,10 @@ substitutions:
   name: louder-esparagus-plus-s3
   friendly_name: Louder-Esparagus-Plus-S3
   task_stack_in_psram: "true"
+  # Bit depth of the media path: Sendspin decoder, media resampler and mixer,
+  # fed to the TAS5825M in 32-bit I2S slots. Set "16" for the 16-bit default
+  # the other boards use.
+  audio_bits_per_sample: "24"
 
   # ===== Board-Specific Pinouts =====
   # I2S audio pins
@@ -181,15 +185,3 @@ packages:
       # louder-esparagus-plus-s3-sendspin-eth.factory.yaml.
       # Keeping it out of here is what lets the Ethernet image `wifi: !remove`
       # without stranding a wifi_signal sensor that then fails validation.
-
-media_source:
-  - id: !extend sendspin_source
-    bits_per_sample: 24
-
-speaker:
-  - id: !extend media_resampling_speaker
-    bits_per_sample: 24
-  - id: !extend mixer_speaker_id
-    bits_per_sample: 24
-  - id: !extend i2s_speaker_id
-    bits_per_sample: 32bit  # Carry 24-bit samples in 32-bit I2S slots.

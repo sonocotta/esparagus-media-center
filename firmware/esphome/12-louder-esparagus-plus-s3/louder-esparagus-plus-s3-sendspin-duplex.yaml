@@ -46,6 +46,10 @@ substitutions:
   name: louder-esparagus-plus-s3-duplex
   friendly_name: Louder-Esparagus-Plus-S3 Duplex
   task_stack_in_psram: "true"
+  # Bit depth of the media path: Sendspin decoder, media resampler and mixer,
+  # fed to the TAS5825M in 32-bit I2S slots. Set "16" for the 16-bit default
+  # the other boards use.
+  audio_bits_per_sample: "24"
 
   # Keep the product name in what the Sendspin server is told, so the
   # device still identifies as the board it is.
