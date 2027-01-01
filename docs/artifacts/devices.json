@@ -172,7 +172,7 @@
                         "id": "esphome",
                         "label": "Sendspin",
                         "badge": "Recommended",
-                        "note": "Native Home Assistant integration. Wi-Fi is set up on-device right after flashing (no editing files), and it updates itself automatically afterwards. Pick the TFT screen build only if a display is connected. The wired Ethernet build has no Wi-Fi at all — it needs a cable and DHCP, and cannot be set up over the air.",
+                        "note": "Native Home Assistant integration. Wi-Fi is set up on-device right after flashing (no editing files), and it updates itself automatically afterwards. Pick the TFT screen build only if a display is connected. The wired Ethernet build has no Wi-Fi at all — it needs a cable and DHCP, and cannot be set up over the air. The Wi-Fi + Ethernet build uses the cable when it is connected and Wi-Fi when it is not; set up Wi-Fi before you plug in the cable.",
                         "manifests": [
                             {
                                 "label": "Install ESPHome (Sendspin, no screen)",
@@ -185,6 +185,10 @@
                             {
                                 "label": "Install ESPHome (Sendspin, wired Ethernet)",
                                 "path": "artifacts/manifest-louder-esparagus-plus-s3-sendspin-eth-esphome-latest.json"
+                            },
+                            {
+                                "label": "Install ESPHome (Sendspin, Wi-Fi + Ethernet failover)",
+                                "path": "artifacts/manifest-louder-esparagus-plus-s3-sendspin-wifi-eth-esphome-latest.json"
                             }
                         ]
                     },

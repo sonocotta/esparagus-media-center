@@ -1,0 +1,75 @@
+# ============================================================
+# Louder Esparagus Plus S3 (Sendspin) - Factory / shippable firmware, Wi-Fi + Ethernet
+# ============================================================
+# Sibling of louder-esparagus-plus-s3-sendspin.factory.yaml: the same
+# image plus the W5500 Ethernet interface. Ethernet carries the traffic
+# while a cable is connected. Without one, Wi-Fi takes over.
+#
+# Wi-Fi is set up over Improv, like the Wi-Fi image. Improv over BLE is
+# off while the cable is connected, so set up Wi-Fi before plugging it
+# in, or use Improv over USB.
+#
+# Published as its own build (own project name + OTA manifest) so
+# single-interface units never auto-update into this build or vice
+# versa.
+#
+# Ethernet and the TFT share this board's SPI pins, so there is no
+# -wifi-eth-tft variant.
+#
+# `version` is substituted by CI at build time (see
+# .github/workflows/build-esphome-factory-firmware.yml); "dev" is
+# only used for local/manual compiles.
+# ============================================================
+
+substitutions:
+  version: dev
+  sendspin_firmware_version: "${version}"
+
+packages:
+  louder-esparagus-plus-s3-sendspin-factory: !include louder-esparagus-plus-s3-sendspin.factory.yaml
+  ethernet_remote:
+    url: https://github.com/sonocotta/esparagus-media-center
+    ref: main
+    files:
+      - firmware/esphome/packages/ethernet-w5500.yaml
+      - firmware/esphome/packages/monitoring-eth.yaml
+
+esphome:
+  project:
+    name: sonocotta.louder-esparagus-plus-s3-sendspin-wifi-eth
+
+esp32:
+  framework:
+    components:
+      # Include the RX stall fix from espressif/esp-eth-drivers#203.
+      - name: espressif/w5500
+        source: https://github.com/esphome-libs/esp-eth-drivers.git
+        ref: f820b7a1c6d2032af1307b838e70e13a0514b6a9
+        path: w5500
+
+network:
+  priority:
+    - ethernet
+    - wifi
+
+wifi:
+  # The default reboots the device after 15 minutes without Wi-Fi, even
+  # when Ethernet is connected.
+  reboot_timeout: 0s
+
+ethernet:
+  on_connect:
+    - ble.disable:
+    - script.execute: control_leds
+  on_disconnect:
+    - if:
+        condition:
+          not:
+            wifi.connected:
+        then:
+          - ble.enable:
+    - script.execute: control_leds
+
+update:
+  - id: !extend update_http_request
+    source: https://sonocotta.github.io/esparagus-media-center/artifacts/ota-manifest-louder-esparagus-plus-s3-sendspin-wifi-eth-latest.json
