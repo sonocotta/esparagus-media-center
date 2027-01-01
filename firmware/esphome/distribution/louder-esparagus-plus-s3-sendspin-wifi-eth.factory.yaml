@@ -13,8 +13,9 @@
 # single-interface units never auto-update into this build or vice
 # versa.
 #
-# Ethernet and the TFT share this board's SPI pins, so there is no
-# -wifi-eth-tft variant.
+# No TFT here: it is on the same SPI pins as the W5500, and
+# ethernet-w5500.yaml claims the bus for itself. Using both needs a
+# shared `spi:` bus (`spi_id` in the ethernet component).
 #
 # `version` is substituted by CI at build time (see
 # .github/workflows/build-esphome-factory-firmware.yml); "dev" is
