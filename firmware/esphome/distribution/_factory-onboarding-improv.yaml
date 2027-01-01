@@ -7,9 +7,8 @@
 # it: they have no Wi-Fi to provision, and ESPHome's package merge
 # appends lists rather than replacing them (see merge_config in
 # esphome/config_helpers.py), so an overlay cannot drop the
-# `control_leds` script or re-key its `wifi.connected` condition
-# after the fact. Opting in by include is the only clean way to have
-# both shapes.
+# `control_leds` script after the fact. Opting in by include is the
+# only clean way to have both shapes.
 #
 # This fragment lives in distribution/ rather than packages/ because
 # the factory configs compose each other with local `!include`
@@ -86,7 +85,8 @@ script:
           else:
             - if:
                 condition:
-                  wifi.connected:
+                  # Also true on Ethernet, for images that have both.
+                  lambda: return network::is_connected();
                 then:
                   - light.turn_off:
                       id: rgb_front_led

@@ -135,6 +135,8 @@ jobs:
             config_file: louder-esparagus-plus-s3-sendspin-tft.factory.yaml
           - slug: louder-esparagus-plus-s3-sendspin-eth
             config_file: louder-esparagus-plus-s3-sendspin-eth.factory.yaml
+          - slug: louder-esparagus-plus-s3-sendspin-wifi-eth
+            config_file: louder-esparagus-plus-s3-sendspin-wifi-eth.factory.yaml
     env:
       DEVICE_SLUG: ${{ matrix.device.slug }}
       CONFIG_DIR: firmware/esphome/distribution
